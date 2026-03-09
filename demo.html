@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html ng-app="demoApp">
+<head>
+  <title>Angular Bootstrap Colorpicker Demo</title>
+  <link rel="stylesheet" href="css/colorpicker.css" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+    h1 { color: #333; }
+    .demo-section { margin: 20px 0; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 200px; margin-bottom: 15px; }
+    .color-preview { display: inline-block; width: 40px; height: 40px; border: 1px solid #ccc; border-radius: 4px; vertical-align: middle; margin-left: 10px; }
+  </style>
+</head>
+<body ng-controller="DemoCtrl">
+  <h1>Angular Bootstrap Colorpicker Demo</h1>
+
+  <div class="demo-section">
+    <label>Hex Color Picker:</label>
+    <input colorpicker type="text" ng-model="hexColor" value="#ff0000" />
+    <div class="color-preview" ng-style="{'background-color': hexColor}"></div>
+    <p>Selected: {{hexColor}}</p>
+  </div>
+
+  <div class="demo-section">
+    <label>RGB Color Picker:</label>
+    <input colorpicker="rgb" type="text" ng-model="rgbColor" value="rgb(0,128,255)" />
+    <div class="color-preview" ng-style="{'background-color': rgbColor}"></div>
+    <p>Selected: {{rgbColor}}</p>
+  </div>
+
+  <div class="demo-section">
+    <label>RGBA Color Picker:</label>
+    <input colorpicker="rgba" type="text" ng-model="rgbaColor" value="rgba(255,0,128,0.5)" />
+    <div class="color-preview" ng-style="{'background-color': rgbaColor}"></div>
+    <p>Selected: {{rgbaColor}}</p>
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.32/angular.min.js"></script>
+  <script src="js/bootstrap-colorpicker-module.js"></script>
+  <script>
+    angular.module('demoApp', ['colorpicker.module'])
+      .controller('DemoCtrl', function($scope) {
+        $scope.hexColor = '#ff0000';
+        $scope.rgbColor = 'rgb(0,128,255)';
+        $scope.rgbaColor = 'rgba(255,0,128,0.5)';
+      });
+  </script>
+</body>
+</html>
